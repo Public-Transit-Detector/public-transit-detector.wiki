@@ -1,0 +1,1 @@
+This is the wiki of the location-analyser. For now this will be mainly used to document how the features were developed and how they work.
