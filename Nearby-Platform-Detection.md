@@ -34,3 +34,22 @@ To test the application in real life conditions a demo application was built usi
 ## Tests
 
 In the tests made using the demo application, the application often was alternating on the choice of the closest platform, when not exactly at the location of the coordinates associated with the platform in the dataset. This could also be observed when not moving at all. This behaviour can be explained using two reasons. During the tests the accuracy reported by the location API itself was usually less accurate than 4m, in buildings worse. Additionally when not exactly at the associated coordinates, but further down the platform multiple platforms have similar distances to the device. This way the inaccuracy required to flip from one 'closes platform' to the other is smaller than if the platforms are considered an area in total.
+
+# BLE Beacons
+
+Aside from using satellite based positioning services, Bluetooth Low Energy (BLE) beacons are another possibility to detect proximity. Each beacon sends out a unique identifier, which is assigned to a location of interest within the reading application. The presence and the strengths of the bluetooth signals can then be used to detect the proximity and distance to the locations of interest. If this form of detecting proximity to platforms could be used, the energy consumption or the accuracy of the detection could be improved.
+
+## Data
+Through previous usage of the VRR App it was known, that BLE beacons were installed on some vehicles in the VRR area. By decompiling the VRR App a binary file was found, that also included an association of platforms to BLE beacons. Although, the parsing of the file and the combination with the existing extracted platforms resulted in a third of the beacons being assignable to platforms. Additionally the third of the beacons matched accounted only for 0.81% of the platforms. So even if all beacons were matched, only 2.4% of platforms could be detected using BLE. As the time for this project is limited the further implementation based on BLE Beacons was therefore halted.
+
+
+# Platform Area Implementation
+
+As described in the "Test" section of the single point implementation, one major factor causing inaccuracies were the little difference in distance when the device was not immediately at the coordinates assigned to the platform. The consequent approach to tackle this is to treat the platform location as an area. This way, even with GPS drift the distance difference between the platform the user is actually on and other nearby platforms will be smaller.
+
+## Data
+
+The OpenStreetMap project is an open source project to create open source cartographic material along with additional meta information, including area-style location information for platforms. The OpenStreetMap Platform includes an "Area"-Object called for the VRR that, using various queryable relationships can be used to get all the platforms within the area. 
+
+Initially an approach to fetch that data using the OSM Api was followed, however due to the amount of data the API locked out the client. Therefore a snapshot of OSM data for North Rhine Westfalia was downloaded. As the file was 14.81 GB in total, all the included XML couldn't be parsed at once. So scripts to filter out the relevant data textually were created. Unfortunately in the time given the transformation of the data into a suitable form couldn't be completed. As this approach is not only promising for the platform detection, but also for the onboard train detection it might be revisited at a later point of time.
+
